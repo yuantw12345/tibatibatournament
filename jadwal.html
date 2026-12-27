@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Jadwal & Klasemen - TIBA TIBA TOURNAMENT</title>
-    <meta name="title" content="Jadwal & Klasemen - TIBA TIBA TOURNAMENT">
-    <meta name="description" content="Klasemen sementara, jadwal pertandingan, dan bagan turnamen Mobile Legends Tiba Tiba Tournament.">
+    <title>Jadwal & Bagan - TIBA TIBA TOURNAMENT</title>
+    <meta name="title" content="Jadwal & Bagan - TIBA TIBA TOURNAMENT">
+    <meta name="description" content="Jadwal dan bagan double elimination turnamen Mobile Legends Tiba Tiba Tournament.">
     <link rel="icon" type="image/png" href="https://i.postimg.cc/dtQkGVr7/Gemini-Generated-Image-itp7iuitp7iuitp7-removebg-preview.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -68,7 +68,7 @@
                     Live & Chat
                 </a>
                 <a href="jadwal.html" class="text-sky-400 font-bold border-b-2 border-sky-400 flex items-center gap-1 px-1 pb-0.5">
-                    <i class="fa-solid fa-calendar-days text-sky-400 text-xs"></i> Jadwal & Klasemen
+                    <i class="fa-solid fa-calendar-days text-sky-400 text-xs"></i> Jadwal & Bagan
                 </a>
                 <button onclick="openChampionsModal()" class="text-slate-300 hover:text-emerald-accent transition-colors flex items-center gap-1 cursor-pointer px-1">
                     <i class="fa-solid fa-trophy text-emerald-accent text-xs"></i> Juara
@@ -100,7 +100,7 @@
             <a href="index.html#main-menu" class="block text-amber-400 py-1 font-bold"><i class="fa-solid fa-users mr-1"></i> Pendaftar Musim Ini</a>
             <a href="index.html#live-stream" class="block text-crimson py-1 font-bold"><i class="fa-solid fa-headset mr-1"></i> Live & Chat Arena</a>
             <a href="jadwal.html" class="block text-sky-400 font-bold py-1 flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days"></i> Jadwal & Klasemen
+                <i class="fa-solid fa-calendar-days"></i> Jadwal & Bagan
             </a>
             <button onclick="openChampionsModal(); toggleMobileMenu()" class="w-full text-left text-emerald-accent flex items-center gap-2 py-1 font-bold">
                 <i class="fa-solid fa-trophy"></i> Catatan Juara
@@ -122,7 +122,7 @@
         </div>
     </header>
 
-    <!-- KONTEN HALAMAN JADWAL & KLASEMEN -->
+    <!-- KONTEN HALAMAN JADWAL & BAGAN -->
     <main class="flex-grow pt-28 pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full font-tech">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-obsidian-border mb-6">
             <div class="flex items-center gap-3">
@@ -130,7 +130,7 @@
                     <i class="fa-solid fa-calendar-days"></i>
                 </div>
                 <div>
-                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">JADWAL, KLASEMEN & BAGAN</h1>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">JADWAL & BAGAN TURNAMEN</h1>
                     <p class="text-xs text-slate-400 font-tech">Update Real-time Pertandingan Tiba Tiba Tournament MLBB</p>
                 </div>
             </div>
@@ -140,118 +140,36 @@
         </div>
 
         <div class="space-y-8">
-            <!-- TABEL KLASEMEN SEMENTARA -->
-            <div class="bg-obsidian-card border border-sky-400/30 rounded-2xl p-5 shadow-xl space-y-4">
+            <div class="bg-obsidian-card border border-sky-400/30 rounded-2xl p-5 shadow-xl space-y-3">
                 <div class="flex items-center justify-between border-b border-obsidian-border pb-3 flex-wrap gap-2">
                     <span class="text-sm font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2">
-                        <i class="fa-solid fa-trophy text-amber-400"></i> KLASEMEN SEMENTARA GROUP STAGE
+                        <i class="fa-solid fa-sitemap text-amber-400"></i> BAGAN DOUBLE ELIMINATION
                     </span>
-                    <span class="px-3 py-1 bg-amber-500/20 text-amber-400 text-xs rounded-lg font-bold">MENANG: 3 PTS | SERI: 1 PT | KALAH: 0 PTS</span>
+                    <span id="webBracketTeamBadge" class="px-3 py-1 bg-amber-500/20 text-amber-400 text-xs rounded-lg font-bold">MEMUAT BAGAN</span>
                 </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead>
-                            <tr class="bg-obsidian text-slate-400 uppercase text-[10px] sm:text-xs font-bold border-b border-obsidian-border">
-                                <th class="py-3 px-4 text-center">POS</th>
-                                <th class="py-3 px-4">NAMA TIM</th>
-                                <th class="py-3 px-4 text-center">M</th>
-                                <th class="py-3 px-4 text-center text-emerald-accent">W</th>
-                                <th class="py-3 px-4 text-center text-sky-400">D</th>
-                                <th class="py-3 px-4 text-center text-crimson">L</th>
-                                <th class="py-3 px-4 text-center text-amber-400">POIN</th>
-                            </tr>
-                        </thead>
-                        <tbody id="webKlasemenTableBody" class="divide-y divide-obsidian-border">
-                            <tr><td colspan="7" class="text-center py-6 text-slate-500">Memuat klasemen real-time...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <p class="text-xs text-slate-400">Pemenang lanjut di upper bracket. Tim yang kalah turun ke lower bracket; dua kali kalah berarti gugur.</p>
             </div>
 
-            <!-- GRID JADWAL GROUP STAGE & BAGAN -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- GROUP STAGE -->
-                <div class="lg:col-span-7 bg-obsidian-card border border-obsidian-border rounded-2xl p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-obsidian-border pb-3">
-                        <span class="text-sm font-bold text-sky-400 uppercase tracking-wider"><i class="fa-solid fa-clock mr-1.5"></i> FASE GROUP STAGE (BO 2)</span>
-                        <span id="webTotalGroupMatchBadge" class="px-2.5 py-1 bg-sky-500/20 text-sky-400 text-xs rounded-lg font-bold">MATCHES</span>
-                    </div>
-                    <div id="webGroupStageContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
-                        <div class="text-center text-slate-500 py-10 col-span-2">Memuat jadwal pertandingan...</div>
-                    </div>
+            <section class="bg-obsidian-card border border-emerald-accent/30 rounded-2xl p-5 space-y-4">
+                <h2 class="text-sm font-bold text-emerald-accent uppercase tracking-wider"><i class="fa-solid fa-arrow-up mr-1.5"></i> UPPER BRACKET</h2>
+                <div id="webUpperBracketContainer" class="bracket-scroll">
+                    <p class="text-center text-slate-500 py-6">Memuat bagan...</p>
                 </div>
+            </section>
 
-                <!-- SEMIFINAL & GRAND FINAL -->
-                <div class="lg:col-span-5 space-y-6">
-                    <!-- SEMIFINAL -->
-                    <div class="bg-obsidian-card border border-obsidian-border rounded-2xl p-5 space-y-4">
-                        <div class="flex items-center justify-between border-b border-obsidian-border pb-3">
-                            <span class="text-sm font-bold text-amber-400 uppercase tracking-wider"><i class="fa-solid fa-sitemap mr-1.5"></i> SEMIFINAL BAGAN</span>
-                            <span class="px-2.5 py-1 bg-amber-500/20 text-amber-400 text-xs rounded-lg font-bold">BO 3</span>
-                        </div>
-                        <div class="space-y-3.5 pt-1">
-                            <div class="bg-obsidian p-3.5 rounded-xl border border-obsidian-border space-y-2">
-                                <div class="flex justify-between items-center text-xs text-slate-400">
-                                    <span>Semifinal 1 (1st vs 3rd)</span>
-                                    <span id="web_sf1_status" class="px-2 py-0.5 bg-slate-800 text-slate-400 rounded font-bold text-[10px]">TBA</span>
-                                </div>
-                                <div class="text-xs text-sky-400 font-bold bg-obsidian-card px-2.5 py-1 rounded border border-obsidian-border text-center"><i class="fa-regular fa-clock mr-1"></i> <span id="web_sf1_datetime">TBA</span></div>
-                                <div class="flex justify-between items-center font-bold text-white text-xs">
-                                    <span id="web_sf1_t1" class="truncate max-w-[40%]">-</span>
-                                    <span id="web_sf1_skor" class="text-amber-400 px-2 py-0.5 bg-obsidian-card rounded font-mono">VS</span>
-                                    <span id="web_sf1_t2" class="truncate max-w-[40%] text-right">-</span>
-                                </div>
-                                <div class="text-xs pt-1 border-t border-obsidian-border flex justify-between">
-                                    <span>Pemenang:</span>
-                                    <strong id="web_sf1_win" class="text-emerald-accent">-</strong>
-                                </div>
-                            </div>
-                            <div class="bg-obsidian p-3.5 rounded-xl border border-obsidian-border space-y-2">
-                                <div class="flex justify-between items-center text-xs text-slate-400">
-                                    <span>Semifinal 2 (2nd vs 4th)</span>
-                                    <span id="web_sf2_status" class="px-2 py-0.5 bg-slate-800 text-slate-400 rounded font-bold text-[10px]">TBA</span>
-                                </div>
-                                <div class="text-xs text-sky-400 font-bold bg-obsidian-card px-2.5 py-1 rounded border border-obsidian-border text-center"><i class="fa-regular fa-clock mr-1"></i> <span id="web_sf2_datetime">TBA</span></div>
-                                <div class="flex justify-between items-center font-bold text-white text-xs">
-                                    <span id="web_sf2_t1" class="truncate max-w-[40%]">-</span>
-                                    <span id="web_sf2_skor" class="text-amber-400 px-2 py-0.5 bg-obsidian-card rounded font-mono">VS</span>
-                                    <span id="web_sf2_t2" class="truncate max-w-[40%] text-right">-</span>
-                                </div>
-                                <div class="text-xs pt-1 border-t border-obsidian-border flex justify-between">
-                                    <span>Pemenang:</span>
-                                    <strong id="web_sf2_win" class="text-emerald-accent">-</strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- GRAND FINAL -->
-                    <div class="bg-obsidian-card border border-crimson/30 rounded-2xl p-5 space-y-4 shadow-crimson-glow">
-                        <div class="flex items-center justify-between border-b border-obsidian-border pb-3">
-                            <span class="text-sm font-bold text-crimson uppercase tracking-wider"><i class="fa-solid fa-crown mr-1.5"></i> GRAND FINAL</span>
-                            <span class="px-2.5 py-1 bg-crimson/20 text-crimson text-xs rounded-lg font-bold">BO 5</span>
-                        </div>
-                        <div class="space-y-3 pt-1">
-                            <div class="bg-obsidian p-4 rounded-xl border border-crimson/30 space-y-3">
-                                <div class="flex justify-between items-center text-xs text-slate-400">
-                                    <span>Puncak Grand Final</span>
-                                    <span id="web_gf_status" class="px-2 py-0.5 bg-slate-800 text-slate-400 rounded font-bold text-[10px]">TBA</span>
-                                </div>
-                                <div class="text-xs text-amber-400 font-bold bg-obsidian-card px-2.5 py-1 rounded border border-obsidian-border text-center"><i class="fa-regular fa-clock mr-1"></i> <span id="web_gf_datetime">TBA</span></div>
-                                <div class="flex justify-between items-center font-bold text-white text-sm">
-                                    <span id="web_gf_t1" class="truncate max-w-[40%]">-</span>
-                                    <span id="web_gf_skor" class="text-crimson px-2.5 py-1 bg-obsidian-card rounded font-mono">VS</span>
-                                    <span id="web_gf_t2" class="truncate max-w-[40%] text-right">-</span>
-                                </div>
-                                <div class="text-xs pt-2 border-t border-obsidian-border text-center bg-obsidian-card p-2 rounded-lg">
-                                    <span class="text-slate-400 block text-[10px]">CHAMPION UTAMA:</span>
-                                    <strong id="web_gf_win" class="text-amber-400 text-sm tracking-wide block uppercase">-</strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <section class="bg-obsidian-card border border-sky-400/30 rounded-2xl p-5 space-y-4">
+                <h2 class="text-sm font-bold text-sky-400 uppercase tracking-wider"><i class="fa-solid fa-arrow-down mr-1.5"></i> LOWER BRACKET</h2>
+                <div id="webLowerBracketContainer" class="bracket-scroll">
+                    <p class="text-xs text-slate-500">Memuat bagan...</p>
                 </div>
-            </div>
+            </section>
+
+            <section class="bg-obsidian-card border border-crimson/30 rounded-2xl p-5 space-y-4 shadow-crimson-glow">
+                <h2 class="text-sm font-bold text-crimson uppercase tracking-wider"><i class="fa-solid fa-crown mr-1.5"></i> GRAND FINAL</h2>
+                <div id="webGrandFinalContainer" class="flex overflow-x-auto pb-2">
+                    <p class="text-xs text-slate-500">Memuat final...</p>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -407,9 +325,8 @@
                 <div><h3 class="font-display font-bold text-base sm:text-lg text-white leading-tight">RULES TOURNAMENT MOBILE LEGENDS</h3><p class="text-[10px] sm:text-xs text-slate-400 font-tech">Peraturan Resmi & Format Pertandingan</p></div>
             </div>
             <div class="flex-grow overflow-y-auto space-y-4 pr-2 mb-4 text-xs sm:text-sm font-tech text-slate-300 min-h-0 leading-relaxed">
-                <div><p class="font-bold text-emerald-accent mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-users"></i> GROUP STAGE</p><ul class="list-disc list-inside space-y-1 text-slate-300 pl-1"><li>Sistem pertandingan BO 2.</li><li>Setiap tim bertemu seluruh tim.</li></ul></div>
-                <div><p class="font-bold text-emerald-accent mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-star"></i> SISTEM POIN</p><ul class="list-disc list-inside space-y-1 text-slate-300 pl-1"><li>Menang (2-0) = 3 Poin</li><li>Seri (1-1) = 1 Poin</li><li>Kalah (0-2) = 0 Poin</li></ul></div>
-                <div><p class="font-bold text-emerald-accent mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-sitemap"></i> SEMIFINAL & GRAND FINAL</p><ul class="list-disc list-inside space-y-1 text-slate-300 pl-1"><li>Semifinal format BO 3.</li><li>Grand Final format BO 5.</li></ul></div>
+                <div><p class="font-bold text-emerald-accent mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-sitemap"></i> DOUBLE ELIMINATION</p><ul class="list-disc list-inside space-y-1 text-slate-300 pl-1"><li>Pemenang lanjut di upper bracket.</li><li>Tim yang kalah turun ke lower bracket; kalah dua kali berarti gugur.</li><li>Jika jumlah tim bukan pangkat dua, beberapa tim mendapat BYE otomatis.</li></ul></div>
+                <div><p class="font-bold text-emerald-accent mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-trophy"></i> FORMAT PERTANDINGAN</p><ul class="list-disc list-inside space-y-1 text-slate-300 pl-1"><li>Babak bracket BO 3.</li><li>Grand Final BO 5; jika juara lower menang, dimainkan reset BO 5.</li></ul></div>
                 <div class="pt-3 border-t border-obsidian-border"><p class="font-bold text-crimson mb-2 flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation"></i> KETENTUAN</p><ul class="space-y-2 text-slate-300 pl-1"><li class="flex items-start gap-2"><i class="fa-solid fa-ban text-crimson mt-0.5 shrink-0"></i> <span>NO PAUSE selama pertandingan.</span></li><li class="flex items-start gap-2"><i class="fa-solid fa-signal text-amber-400 mt-0.5 shrink-0"></i> <span>Kendala sinyal, koneksi, atau perangkat menjadi tanggung jawab masing-masing player/tim.</span></li><li class="flex items-start gap-2"><i class="fa-solid fa-shield-halved text-sky-400 mt-0.5 shrink-0"></i> <span>Keputusan panitia mutlak dan final.</span></li></ul></div>
             </div>
             <div class="pt-2 border-t border-obsidian-border text-right"><button onclick="closeRulesInfoModal()" class="w-full py-3 bg-sky-500 hover:bg-sky-400 text-black font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer transition-all">MENGERTI / TUTUP</button></div>
