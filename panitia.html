@@ -324,7 +324,7 @@
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-bordercolor">
                     <div>
                         <h2 class="font-bold text-sm sm:text-base text-white flex items-center gap-2">
-                            <i class="fa-solid fa-calendar-days text-accentblue"></i> Kelola Tim, Jadwal & Bagan
+                            <i class="fa-solid fa-calendar-days text-accentblue"></i> Kelola Tim & Bagan Eliminasi
                         </h2>
                         <span class="text-[11px] text-slate-400">Perubahan akan langsung tampil secara real-time di website utama.</span>
                     </div>
@@ -336,98 +336,45 @@
                 <div class="bg-darkbg p-3.5 sm:p-4 rounded-xl border border-bordercolor mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <label class="block text-accentblue font-bold text-xs uppercase mb-0.5"><i class="fa-solid fa-users mr-1"></i> Jumlah Tim Terkumpul:</label>
-                        <p class="text-[11px] text-slate-400">Atur jumlah tim untuk membentuk slot match otomatis.</p>
+                        <p class="text-[11px] text-slate-400">Pilih jumlah tim. Bagan upper dan lower akan dibuat otomatis.</p>
                     </div>
                     <select id="selectTotalTeams" onchange="handleTeamCountChange()" class="w-full sm:w-auto bg-cardbg border border-bordercolor text-white font-bold rounded-lg px-3.5 py-2 text-xs focus:outline-none focus:border-accentblue">
-                        <option value="2">2 Tim (1 Match)</option>
-                        <option value="3">3 Tim (3 Match)</option>
-                        <option value="4">4 Tim (6 Match)</option>
-                        <option value="5" selected>5 Tim (10 Match)</option>
-                        <option value="6">6 Tim (15 Match)</option>
-                        <option value="7">7 Tim (21 Match)</option>
-                        <option value="8">8 Tim (28 Match)</option>
-                        <option value="9">9 Tim (36 Match)</option>
-                        <option value="10">10 Tim (45 Match)</option>
+                        <option value="2">2 Tim</option>
+                        <option value="3">3 Tim</option>
+                        <option value="4">4 Tim</option>
+                        <option value="5" selected>5 Tim</option>
+                        <option value="6">6 Tim</option>
+                        <option value="7">7 Tim</option>
+                        <option value="8">8 Tim</option>
+                        <option value="9">9 Tim</option>
+                        <option value="10">10 Tim</option>
                     </select>
                 </div>
 
                 <div class="space-y-5 text-xs">
                     <!-- KOTAK INPUT NAMA TIM -->
                     <div class="bg-darkbg border border-bordercolor rounded-xl p-3.5 sm:p-4">
-                        <h3 class="font-bold text-amber-400 mb-1 uppercase tracking-wide"><i class="fa-solid fa-shield-halved mr-1"></i> Nama Tim Klasemen</h3>
-                        <p class="text-[11px] text-slate-400 mb-3">Tulis nama resmi setiap tim peserta.</p>
+                        <h3 class="font-bold text-amber-400 mb-1 uppercase tracking-wide"><i class="fa-solid fa-shield-halved mr-1"></i> Daftar Tim & Seed</h3>
+                        <p class="text-[11px] text-slate-400 mb-3">Nama tim dipakai untuk mengisi posisi awal bagan. BYE akan diberikan otomatis jika jumlah tim bukan pangkat dua.</p>
                         <div id="teamNameInputsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
                     </div>
 
-                    <!-- GROUP STAGE -->
                     <div class="bg-darkbg border border-bordercolor rounded-xl p-3.5 sm:p-4">
-                        <h3 class="font-bold text-accentblue mb-1 uppercase tracking-wide"><i class="fa-solid fa-clock mr-1"></i> 1. Fase Group Stage (BO 2)</h3>
-                        <p id="groupStageInfoText" class="text-[11px] text-slate-400 mb-3">Total Pertandingan Group Stage</p>
-                        <div id="groupStageMatchGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                        <h3 class="font-bold text-emerald-400 mb-1 uppercase tracking-wide"><i class="fa-solid fa-arrow-up mr-1"></i> Upper Bracket (BO 3)</h3>
+                        <p class="text-[11px] text-slate-400 mb-3">Pilih status pertandingan dan pemenang. Pemenang otomatis lanjut ke ronde berikutnya.</p>
+                        <div id="upperBracketAdmin" class="flex gap-3 overflow-x-auto pb-3"></div>
                     </div>
 
-                    <!-- SEMIFINAL -->
                     <div class="bg-darkbg border border-bordercolor rounded-xl p-3.5 sm:p-4">
-                        <h3 class="font-bold text-amber-400 mb-3 uppercase tracking-wide"><i class="fa-solid fa-sitemap mr-1"></i> 2. Semifinal (BO 3)</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <div class="bg-cardbg border border-bordercolor p-3 rounded-lg space-y-2">
-                                <span class="text-white font-bold block">Semifinal 1 (1st vs 3rd)</span>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                    <input type="text" id="sf1_datetime" placeholder="Tanggal & Jam" class="sm:col-span-2 bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-accentblue font-bold">
-                                    <input type="text" id="sf1_tim1" placeholder="Tim 1" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                                    <input type="text" id="sf1_tim2" placeholder="Tim 2" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                                </div>
-                                <div class="grid grid-cols-3 gap-2">
-                                    <input type="text" id="sf1_skor" placeholder="Skor (2-1)" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                                    <select id="sf1_status" class="bg-darkbg border border-bordercolor rounded px-2 py-1.5 text-white">
-                                        <option value="TBA">TBA</option>
-                                        <option value="LIVE">LIVE</option>
-                                        <option value="SELESAI">SELESAI</option>
-                                    </select>
-                                    <input type="text" id="sf1_pemenang" placeholder="Pemenang" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-emerald-400 font-bold">
-                                </div>
-                            </div>
-
-                            <div class="bg-cardbg border border-bordercolor p-3 rounded-lg space-y-2">
-                                <span class="text-white font-bold block">Semifinal 2 (2nd vs 4th)</span>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                    <input type="text" id="sf2_datetime" placeholder="Tanggal & Jam" class="sm:col-span-2 bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-accentblue font-bold">
-                                    <input type="text" id="sf2_tim1" placeholder="Tim 1" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                                    <input type="text" id="sf2_tim2" placeholder="Tim 2" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                                </div>
-                                <div class="grid grid-cols-3 gap-2">
-                                    <input type="text" id="sf2_skor" placeholder="Skor (2-0)" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                                    <select id="sf2_status" class="bg-darkbg border border-bordercolor rounded px-2 py-1.5 text-white">
-                                        <option value="TBA">TBA</option>
-                                        <option value="LIVE">LIVE</option>
-                                        <option value="SELESAI">SELESAI</option>
-                                    </select>
-                                    <input type="text" id="sf2_pemenang" placeholder="Pemenang" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-emerald-400 font-bold">
-                                </div>
-                            </div>
-                        </div>
+                        <h3 class="font-bold text-sky-400 mb-1 uppercase tracking-wide"><i class="fa-solid fa-arrow-down mr-1"></i> Lower Bracket (BO 3)</h3>
+                        <p class="text-[11px] text-slate-400 mb-3">Tim yang kalah dari upper bracket masuk ke sini. Kalah lagi berarti gugur.</p>
+                        <div id="lowerBracketAdmin" class="flex gap-3 overflow-x-auto pb-3"></div>
                     </div>
 
-                    <!-- GRAND FINAL -->
                     <div class="bg-darkbg border border-bordercolor rounded-xl p-3.5 sm:p-4">
-                        <h3 class="font-bold text-red-400 mb-3 uppercase tracking-wide"><i class="fa-solid fa-crown mr-1"></i> 3. Grand Final (BO 5)</h3>
-                        <div class="bg-cardbg border border-bordercolor p-3 rounded-lg space-y-2 max-w-xl">
-                            <span class="text-white font-bold block">Grand Final Match</span>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <input type="text" id="gf_datetime" placeholder="Tanggal & Jam" class="sm:col-span-2 bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-amber-400 font-bold">
-                                <input type="text" id="gf_tim1" placeholder="Tim 1" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                                <input type="text" id="gf_tim2" placeholder="Tim 2" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                            </div>
-                            <div class="grid grid-cols-3 gap-2">
-                                <input type="text" id="gf_skor" placeholder="Skor (3-1)" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                                <select id="gf_status" class="bg-darkbg border border-bordercolor rounded px-2 py-1.5 text-white">
-                                    <option value="TBA">TBA</option>
-                                    <option value="LIVE">LIVE</option>
-                                    <option value="SELESAI">SELESAI</option>
-                                </select>
-                                <input type="text" id="gf_pemenang" placeholder="CHAMPION" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-amber-400 font-bold">
-                            </div>
-                        </div>
+                        <h3 class="font-bold text-red-400 mb-1 uppercase tracking-wide"><i class="fa-solid fa-crown mr-1"></i> Grand Final (BO 5)</h3>
+                        <p class="text-[11px] text-slate-400 mb-3">Upper bracket champion bertemu lower bracket champion. Jika tim lower menang, grand final reset akan muncul.</p>
+                        <div id="grandFinalAdmin" class="flex gap-3 overflow-x-auto pb-3"></div>
                     </div>
                 </div>
             </div>
@@ -488,6 +435,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, onSnapshot, deleteDoc, doc, query, orderBy, getDocs, updateDoc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { createDoubleEliminationBracket, resolveDoubleEliminationBracket, escapeBracketHtml } from "./bracket.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDJSbXvoVqSPFbgwhRZzM4utTuJNgYsxb0",
@@ -599,143 +547,162 @@
             alert("Pengaturan berhasil disimpan!");
         }
 
+        let adminBracketMatchData = {};
+
+        function getAdminTeamNames() {
+            const teamCount = Number.parseInt(document.getElementById('selectTotalTeams').value, 10);
+            return Array.from({ length: teamCount }, (_, index) => {
+                const input = document.getElementById(`team_name_${index + 1}`);
+                return input ? input.value.trim() : '';
+            });
+        }
+
+        function captureAdminBracketData() {
+            document.querySelectorAll('[data-bracket-match][data-bracket-field]').forEach(input => {
+                const matchId = input.dataset.bracketMatch;
+                const field = input.dataset.bracketField;
+                if (!adminBracketMatchData[matchId]) adminBracketMatchData[matchId] = {};
+                adminBracketMatchData[matchId][field] = input.value;
+            });
+        }
+
+        function adminSlotLabel(match, side, resolved) {
+            const matchResult = resolved.results.get(match.id);
+            if (matchResult && matchResult[side]) return escapeBracketHtml(matchResult[side]);
+            const source = match[side];
+            if (source.type === 'bye') return 'BYE';
+            if (source.type === 'team') return `Tim ${source.index + 1} (belum diisi)`;
+            const upstream = resolved.results.get(source.id);
+            if (upstream && upstream[`${source.result}Known`]) return 'BYE';
+            return `${source.result === 'winner' ? 'Pemenang' : 'Kalah'} ${escapeBracketHtml(source.id)}`;
+        }
+
+        function renderAdminMatch(match, resolved) {
+            const result = resolved.results.get(match.id);
+            const data = adminBracketMatchData[match.id] || {};
+            const isBye = result && result.isBye;
+            const canChooseWinner = result && result.first && result.second && !isBye;
+            const firstLabel = adminSlotLabel(match, 'first', resolved);
+            const secondLabel = adminSlotLabel(match, 'second', resolved);
+            const winnerOptions = `
+                <option value="">Pilih pemenang</option>
+                ${canChooseWinner ? `<option value="first" ${data.winnerSide === 'first' ? 'selected' : ''}>${firstLabel}</option><option value="second" ${data.winnerSide === 'second' ? 'selected' : ''}>${secondLabel}</option>` : ''}
+            `;
+            return `
+                <article class="bg-cardbg border border-bordercolor p-3 rounded-lg space-y-2 w-64 shrink-0">
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="text-white font-bold text-xs">${escapeBracketHtml(match.id === 'GF' ? 'Grand Final' : match.id)}</span>
+                        ${isBye ? '<span class="text-[9px] text-sky-400 font-bold">BYE</span>' : ''}
+                    </div>
+                    <div class="text-[10px] text-slate-300 bg-darkbg rounded px-2 py-1">${firstLabel} <span class="text-accentblue">VS</span> ${secondLabel}</div>
+                    <input type="text" data-bracket-match="${match.id}" data-bracket-field="datetime" value="${escapeBracketHtml(data.datetime || '')}" placeholder="Tanggal & jam" onchange="refreshBracketAdmin()" class="w-full bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-accentblue font-bold text-xs">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" data-bracket-match="${match.id}" data-bracket-field="score" value="${escapeBracketHtml(data.score || '')}" placeholder="${match.id === 'GF' || match.id === 'GF2' ? 'Skor (3-0)' : 'Skor (2-0)'}" onchange="refreshBracketAdmin()" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white text-xs">
+                        <select data-bracket-match="${match.id}" data-bracket-field="status" onchange="refreshBracketAdmin()" class="bg-darkbg border border-bordercolor rounded px-2 py-1.5 text-white text-xs" ${isBye ? 'disabled' : ''}>
+                            <option value="PENDING" ${(!data.status || data.status === 'PENDING') ? 'selected' : ''}>PENDING</option>
+                            <option value="LIVE" ${data.status === 'LIVE' ? 'selected' : ''}>LIVE</option>
+                            <option value="SELESAI" ${data.status === 'SELESAI' ? 'selected' : ''}>SELESAI</option>
+                        </select>
+                    </div>
+                    <select data-bracket-match="${match.id}" data-bracket-field="winnerSide" onchange="refreshBracketAdmin()" class="w-full bg-darkbg border border-bordercolor rounded px-2 py-1.5 text-emerald-400 font-bold text-xs" ${!canChooseWinner ? 'disabled' : ''}>
+                        ${winnerOptions}
+                    </select>
+                </article>
+            `;
+        }
+
+        function renderAdminRounds(containerId, rounds, resolved) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = rounds.map((round, index) => `
+                <section class="space-y-2 shrink-0">
+                    <h4 class="text-[10px] text-slate-400 uppercase font-bold">Ronde ${index + 1}</h4>
+                    <div class="space-y-2">${round.map(match => renderAdminMatch(match, resolved)).join('')}</div>
+                </section>
+            `).join('');
+        }
+
+        function renderAdminBracket() {
+            const teamNames = getAdminTeamNames();
+            const bracket = createDoubleEliminationBracket(teamNames.length);
+            const resolved = resolveDoubleEliminationBracket(bracket, teamNames, adminBracketMatchData);
+            renderAdminRounds('upperBracketAdmin', bracket.upperRounds, resolved);
+            renderAdminRounds('lowerBracketAdmin', bracket.lowerRounds, resolved);
+            const resetFinalHtml = resolved.final.winnerSide === 'second' && adminBracketMatchData.GF && adminBracketMatchData.GF.status === 'SELESAI'
+                ? `<h4 class="text-[10px] text-red-400 uppercase font-bold mt-4">Grand Final Reset</h4>${renderAdminMatch(bracket.finalReset, resolved)}`
+                : '';
+            if (!resetFinalHtml) delete adminBracketMatchData.GF2;
+            document.getElementById('grandFinalAdmin').innerHTML = `${renderAdminMatch(bracket.final, resolved)}${resetFinalHtml}`;
+        }
+
+        window.refreshBracketAdmin = function() {
+            captureAdminBracketData();
+            renderAdminBracket();
+        };
+
         window.handleTeamCountChange = function() {
-            const teamCount = parseInt(document.getElementById('selectTotalTeams').value);
-            
-            // 1. Render Input Nama Tim Klasemen
+            const teamCount = Number.parseInt(document.getElementById('selectTotalTeams').value, 10);
+            adminBracketMatchData = {};
             const teamInputsContainer = document.getElementById('teamNameInputsGrid');
-            if (teamInputsContainer) {
-                let teamInputsHtml = '';
-                for(let t = 1; t <= teamCount; t++) {
-                    teamInputsHtml += `
-                        <div>
-                            <label class="block text-[10px] text-slate-400 mb-1 font-semibold">Nama Tim ${t}</label>
-                            <input type="text" id="team_name_${t}" placeholder="Cth: Zenith eSport" class="w-full bg-cardbg border border-bordercolor rounded px-2.5 py-1.5 text-white font-bold focus:outline-none focus:border-accentblue">
-                        </div>
-                    `;
-                }
-                teamInputsContainer.innerHTML = teamInputsHtml;
-            }
-
-            // 2. Render Match Group Stage
-            const totalMatches = (teamCount * (teamCount - 1)) / 2;
-            const container = document.getElementById('groupStageMatchGrid');
-            const infoText = document.getElementById('groupStageInfoText');
-            if(infoText) infoText.innerText = `Total ${totalMatches} Pertandingan (Setiap Tim Bertanding ${teamCount - 1} Kali)`;
-
-            let matchHtml = '';
-            for (let i = 1; i <= totalMatches; i++) {
-                matchHtml += `
-                    <div class="bg-cardbg border border-bordercolor p-3 rounded-lg space-y-2">
-                        <span class="text-white font-bold block">Match ${i}: Group Stage</span>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <input type="text" id="m${i}_datetime" placeholder="Tanggal & Jam" class="sm:col-span-2 bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-accentblue font-bold">
-                            <input type="text" id="m${i}_tim1" placeholder="Tim A" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                            <input type="text" id="m${i}_tim2" placeholder="Tim B" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                        </div>
-                        <div class="grid grid-cols-3 gap-2">
-                            <input type="text" id="m${i}_skor" placeholder="Skor (2-0)" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-white">
-                            <select id="m${i}_status" class="bg-darkbg border border-bordercolor rounded px-2 py-1.5 text-white">
-                                <option value="PENDING">PENDING</option>
-                                <option value="LIVE">LIVE</option>
-                                <option value="SELESAI">SELESAI</option>
-                            </select>
-                            <input type="text" id="m${i}_pemenang" placeholder="Pemenang" class="bg-darkbg border border-bordercolor rounded px-2.5 py-1.5 text-emerald-400 font-bold">
-                        </div>
+            let teamInputsHtml = '';
+            for (let team = 1; team <= teamCount; team++) {
+                teamInputsHtml += `
+                    <div>
+                        <label class="block text-[10px] text-slate-400 mb-1 font-semibold">Seed ${team}</label>
+                        <input type="text" id="team_name_${team}" onchange="refreshBracketAdmin()" placeholder="Nama Tim ${team}" class="w-full bg-cardbg border border-bordercolor rounded px-2.5 py-1.5 text-white font-bold focus:outline-none focus:border-accentblue">
                     </div>
                 `;
             }
-            if(container) container.innerHTML = matchHtml;
-        }
+            teamInputsContainer.innerHTML = teamInputsHtml;
+            renderAdminBracket();
+        };
 
         async function loadJadwalDataToPanel() {
             try {
                 const docSnap = await getDoc(doc(db, "settings", "jadwal_bagan"));
                 if (docSnap.exists()) {
-                    const d = docSnap.data();
-                    const totalTeams = d.totalTeams || "5";
-                    document.getElementById('selectTotalTeams').value = totalTeams;
+                    const data = docSnap.data();
+                    document.getElementById('selectTotalTeams').value = data.totalTeams || "5";
                     handleTeamCountChange();
-
-                    if (d.teamNames && Array.isArray(d.teamNames)) {
-                        d.teamNames.forEach((name, idx) => {
-                            const inputEl = document.getElementById(`team_name_${idx + 1}`);
-                            if (inputEl) inputEl.value = name;
+                    if (Array.isArray(data.teamNames)) {
+                        data.teamNames.forEach((name, index) => {
+                            const input = document.getElementById(`team_name_${index + 1}`);
+                            if (input) input.value = name;
                         });
                     }
-
-                    const totalMatches = (parseInt(totalTeams) * (parseInt(totalTeams) - 1)) / 2;
-                    for (let i = 1; i <= totalMatches; i++) {
-                        const id = `m${i}`;
-                        if (d[id]) {
-                            if(document.getElementById(`${id}_datetime`)) document.getElementById(`${id}_datetime`).value = d[id].datetime || '';
-                            if(document.getElementById(`${id}_tim1`)) document.getElementById(`${id}_tim1`).value = d[id].tim1 || '';
-                            if(document.getElementById(`${id}_tim2`)) document.getElementById(`${id}_tim2`).value = d[id].tim2 || '';
-                            if(document.getElementById(`${id}_skor`)) document.getElementById(`${id}_skor`).value = d[id].skor || '';
-                            if(document.getElementById(`${id}_status`)) document.getElementById(`${id}_status`).value = d[id].status || 'PENDING';
-                            if(document.getElementById(`${id}_pemenang`)) document.getElementById(`${id}_pemenang`).value = d[id].pemenang || '';
-                        }
-                    }
-
-                    ['sf1', 'sf2', 'gf'].forEach(id => {
-                        if (d[id]) {
-                            if(document.getElementById(`${id}_datetime`)) document.getElementById(`${id}_datetime`).value = d[id].datetime || '';
-                            if(document.getElementById(`${id}_tim1`)) document.getElementById(`${id}_tim1`).value = d[id].tim1 || '';
-                            if(document.getElementById(`${id}_tim2`)) document.getElementById(`${id}_tim2`).value = d[id].tim2 || '';
-                            if(document.getElementById(`${id}_skor`)) document.getElementById(`${id}_skor`).value = d[id].skor || '';
-                            if(document.getElementById(`${id}_status`)) document.getElementById(`${id}_status`).value = d[id].status || 'TBA';
-                            if(document.getElementById(`${id}_pemenang`)) document.getElementById(`${id}_pemenang`).value = d[id].pemenang || '';
-                        }
-                    });
+                    adminBracketMatchData = data.bracketMatches && typeof data.bracketMatches === 'object' ? data.bracketMatches : {};
+                    renderAdminBracket();
                 } else {
                     handleTeamCountChange();
                 }
-            } catch (e) { console.error(e); }
+            } catch (error) {
+                console.error(error);
+                alert(`Gagal memuat jadwal dan bagan: ${error.message}`);
+            }
         }
 
         window.saveAllJadwal = async function() {
-            const btn = document.getElementById('saveJadwalGlobalBtn');
-            btn.innerText = "MENYIMPAN..."; btn.disabled = true;
+            const button = document.getElementById('saveJadwalGlobalBtn');
+            button.innerText = "MENYIMPAN...";
+            button.disabled = true;
             try {
+                captureAdminBracketData();
                 const totalTeams = document.getElementById('selectTotalTeams').value;
-                const teamCountNum = parseInt(totalTeams);
-                
-                let teamNames = [];
-                for(let t = 1; t <= teamCountNum; t++) {
-                    const val = document.getElementById(`team_name_${t}`) ? document.getElementById(`team_name_${t}`).value.trim() : `Tim ${t}`;
-                    teamNames.push(val || `Tim ${t}`);
-                }
-
-                const totalMatches = (teamCountNum * (teamCountNum - 1)) / 2;
-                const payload = { totalTeams: totalTeams, teamNames: teamNames };
-
-                for (let i = 1; i <= totalMatches; i++) {
-                    const id = `m${i}`;
-                    payload[id] = {
-                        datetime: document.getElementById(`${id}_datetime`).value.trim(),
-                        tim1: document.getElementById(`${id}_tim1`).value.trim(),
-                        tim2: document.getElementById(`${id}_tim2`).value.trim(),
-                        skor: document.getElementById(`${id}_skor`).value.trim(),
-                        status: document.getElementById(`${id}_status`).value,
-                        pemenang: document.getElementById(`${id}_pemenang`).value.trim()
-                    };
-                }
-
-                ['sf1', 'sf2', 'gf'].forEach(id => {
-                    payload[id] = {
-                        datetime: document.getElementById(`${id}_datetime`).value.trim(),
-                        tim1: document.getElementById(`${id}_tim1`).value.trim(),
-                        tim2: document.getElementById(`${id}_tim2`).value.trim(),
-                        skor: document.getElementById(`${id}_skor`).value.trim(),
-                        status: document.getElementById(`${id}_status`).value,
-                        pemenang: document.getElementById(`${id}_pemenang`).value.trim()
-                    };
-                });
-
+                const teamNames = getAdminTeamNames().map((name, index) => name || `Tim ${index + 1}`);
+                const payload = {
+                    format: 'double-elimination',
+                    totalTeams,
+                    teamNames,
+                    bracketMatches: adminBracketMatchData
+                };
                 await setDoc(doc(db, "settings", "jadwal_bagan"), payload);
-                alert("Jadwal & Bagan berhasil disimpan!");
-            } catch (err) { alert("Gagal menyimpan."); }
-            finally { btn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i> SIMPAN JADWAL'; btn.disabled = false; }
+                alert("Bagan turnamen berhasil disimpan!");
+            } catch (error) {
+                console.error(error);
+                alert(`Gagal menyimpan bagan: ${error.message}`);
+            } finally {
+                button.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i> SIMPAN JADWAL';
+                button.disabled = false;
+            }
         }
 
         window.handleAccPendaftar = async function(id, newStatus) {
