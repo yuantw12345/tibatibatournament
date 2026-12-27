@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp, query, where, getDocs, setDoc, doc, getDoc, onSnapshot, orderBy, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { createDoubleEliminationBracket, resolveDoubleEliminationBracket, escapeBracketHtml } from "./bracket.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDJSbXvoVqSPFbgwhRZzM4utTuJNgYsxb0",
@@ -312,136 +313,155 @@ function initRealtimeJadwal() {
         onSnapshot(docRef, (docSnap) => {
             if (docSnap.exists()) {
                 const d = docSnap.data();
-                const totalTeams = parseInt(d.totalTeams || 5);
-                const totalGroupMatches = (totalTeams * (totalTeams - 1)) / 2;
-                const badgeEl = document.getElementById('webTotalGroupMatchBadge');
-                if (badgeEl) badgeEl.innerText = `${totalGroupMatches} MATCHES (${totalTeams} TIM)`;
-                calculateAndUpdateStandings(d);
-                const container = document.getElementById('webGroupStageContainer');
-                if (container) {
-                    let groupHtml = '';
-                    for (let i = 1; i <= totalGroupMatches; i++) {
-                        const key = `m${i}`;
-                        const mData = d[key] || {};
-                        const t1 = mData.tim1 || '-';
-                        const t2 = mData.tim2 || '-';
-                        const skor = mData.skor || 'VS';
-                        const status = mData.status || 'PENDING';
-                        const win = mData.pemenang || '-';
-                        const datetime = mData.datetime || 'Belum diatur';
-                        let statusBadgeClass = "bg-amber-500/10 text-amber-400";
-                        if (status === 'LIVE') statusBadgeClass = "bg-crimson/20 text-crimson animate-pulse";
-                        if (status === 'SELESAI') statusBadgeClass = "bg-emerald-500/20 text-emerald-accent";
-                        groupHtml += `
-                            <div class="bg-obsidian-card p-3 rounded-xl border border-obsidian-border space-y-2">
-                                <div class="flex justify-between items-center text-[10px] text-slate-400">
-                                    <span class="font-bold text-slate-300">Match ${i}</span>
-                                    <span class="px-2 py-0.5 ${statusBadgeClass} rounded font-bold text-[9px]">${status}</span>
-                                </div>
-                                <div class="text-[10px] text-sky-400 font-bold bg-obsidian px-2 py-1 rounded border border-obsidian-border text-center">
-                                    <i class="fa-regular fa-clock mr-1"></i> ${datetime}
-                                </div>
-                                <div class="flex justify-between items-center font-bold text-white text-xs">
-                                    <span class="truncate max-w-[40%]">${t1}</span>
-                                    <span class="text-sky-400 px-2 py-0.5 bg-obsidian rounded font-mono">${skor}</span>
-                                    <span class="truncate max-w-[40%] text-right">${t2}</span>
-                                </div>
-                                <div class="text-[10px] text-emerald-accent pt-1 border-t border-obsidian-border flex justify-between">
-                                    <span>Pemenang:</span>
-                                    <strong class="text-white">${win}</strong>
-                                </div>
-                            </div>
-                        `;
-                    }
-                    container.innerHTML = groupHtml;
-                }
-                ['sf1', 'sf2', 'gf'].forEach(id => {
-                    if (d[id]) {
-                        const t1El = document.getElementById(`web_${id}_t1`);
-                        const t2El = document.getElementById(`web_${id}_t2`);
-                        const skorEl = document.getElementById(`web_${id}_skor`);
-                        const statusEl = document.getElementById(`web_${id}_status`);
-                        const winEl = document.getElementById(`web_${id}_win`);
-                        const dtEl = document.getElementById(`web_${id}_datetime`);
-                        if (t1El) t1El.innerText = d[id].tim1 || '-';
-                        if (t2El) t2El.innerText = d[id].tim2 || '-';
-                        if (skorEl) skorEl.innerText = d[id].skor || 'VS';
-                        if (winEl) winEl.innerText = d[id].pemenang || '-';
-                        if (dtEl) dtEl.innerText = d[id].datetime || 'Belum diatur';
-                        if (statusEl) {
-                            statusEl.innerText = d[id].status || 'TBA';
-                            if (d[id].status === 'LIVE') {
-                                statusEl.className = "px-2 py-0.5 bg-crimson/20 text-crimson rounded font-bold text-[9px] animate-pulse";
-                            } else if (d[id].status === 'SELESAI') {
-                                statusEl.className = "px-2 py-0.5 bg-emerald-500/20 text-emerald-accent rounded font-bold text-[9px]";
-                            } else {
-                                statusEl.className = "px-2 py-0.5 bg-slate-800 text-slate-400 rounded font-bold text-[9px]";
-                            }
-                        }
-                    }
-                });
+                renderPublicBracket(d);
             }
         });
     } catch (e) { console.error(e); }
 }
 
-function calculateAndUpdateStandings(data) {
-    const tableBody = document.getElementById('webKlasemenTableBody');
-    if (!tableBody) return;
-    let teamsList = [];
-    if (data.teamNames && Array.isArray(data.teamNames)) {
-        teamsList = data.teamNames.filter(name => name && name.trim() !== '');
-    }
-    if (teamsList.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-slate-500">Belum ada tim yang dimasukkan di panel panitia.</td></tr>`;
+function renderPublicBracket(data) {
+    const teamCount = Number.parseInt(data.totalTeams || '5', 10);
+    const teamNames = Array.isArray(data.teamNames) ? data.teamNames : [];
+    if (!Number.isInteger(teamCount) || teamCount < 2 || teamCount > 10) {
+        console.error('Konfigurasi bagan tidak valid: jumlah tim harus antara 2 dan 10.');
+        ['webUpperBracketContainer', 'webLowerBracketContainer', 'webGrandFinalContainer'].forEach(id => {
+            const container = document.getElementById(id);
+            if (container) container.innerHTML = '<p class="text-xs text-red-400">Konfigurasi bagan tidak valid.</p>';
+        });
         return;
     }
-    let stats = {};
-    teamsList.forEach(team => {
-        stats[team] = { name: team, played: 0, win: 0, draw: 0, lose: 0, points: 0 };
-    });
-    const totalTeams = parseInt(data.totalTeams || 5);
-    const totalMatches = (totalTeams * (totalTeams - 1)) / 2;
-    for (let i = 1; i <= totalMatches; i++) {
-        const m = data[`m${i}`];
-        if (m && m.status === 'SELESAI' && m.tim1 && m.tim2 && m.skor) {
-            const t1 = m.tim1.trim();
-            const t2 = m.tim2.trim();
-            const parts = m.skor.split('-').map(s => parseInt(s.trim()));
-            if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
-                const s1 = parts[0];
-                const s2 = parts[1];
-                if (stats[t1]) stats[t1].played++;
-                if (stats[t2]) stats[t2].played++;
-                if (s1 > s2) {
-                    if (stats[t1]) { stats[t1].win++; stats[t1].points += 3; }
-                    if (stats[t2]) { stats[t2].lose++; }
-                } else if (s2 > s1) {
-                    if (stats[t2]) { stats[t2].win++; stats[t2].points += 3; }
-                    if (stats[t1]) { stats[t1].lose++; }
-                } else {
-                    if (stats[t1]) { stats[t1].draw++; stats[t1].points += 1; }
-                    if (stats[t2]) { stats[t2].draw++; stats[t2].points += 1; }
-                }
-            }
+    const bracket = createDoubleEliminationBracket(teamCount);
+    const matchData = data.bracketMatches || {};
+    const resolved = resolveDoubleEliminationBracket(bracket, teamNames, matchData);
+    const summary = document.getElementById('webBracketTeamBadge');
+    if (summary) summary.innerText = `${teamCount} TIM | DOUBLE ELIMINATION`;
+
+    const sourceLabel = source => {
+        if (source.type === 'bye') return 'BYE';
+        if (source.type === 'team') return `Tim ${source.index + 1}`;
+        return `${source.result === 'winner' ? 'Pemenang' : 'Kalah'} ${source.id}`;
+    };
+    const slotValue = (match, side) => {
+        const result = resolved.results.get(match.id);
+        const team = result && result[side];
+        if (team) return escapeBracketHtml(team);
+        const source = match[side === 'first' ? 'first' : 'second'];
+        const upstream = source.type === 'match' ? resolved.results.get(source.id) : null;
+        if (upstream && upstream[`${source.result}Known`]) return '-';
+        return escapeBracketHtml(sourceLabel(source));
+    };
+    const cardWidth = 190;
+    const cardHeight = 108;
+    const roundGap = 72;
+    const rowGap = 124;
+    const headerHeight = 34;
+    const renderMatch = match => {
+        const result = resolved.results.get(match.id);
+        const matchInfo = matchData[match.id] || {};
+        const isFinal = match.id === 'GF' || match.id === 'GF2';
+        let status = matchInfo.status || 'TBA';
+        let statusClass = 'bg-slate-800 text-slate-400';
+        if (result && result.isBye) {
+            status = 'BYE';
+            statusClass = 'bg-sky-500/20 text-sky-400';
+        } else if (status === 'LIVE') {
+            statusClass = 'bg-crimson/20 text-crimson animate-pulse';
+        } else if (status === 'SELESAI') {
+            statusClass = 'bg-emerald-500/20 text-emerald-accent';
         }
-    }
-    let sortedTeams = Object.values(stats).sort((a, b) => b.points - a.points || b.win - a.win);
-    let html = '';
-    sortedTeams.forEach((team, idx) => {
-        html += `
-            <tr class="hover:bg-obsidian/60 transition-colors">
-                <td class="py-2.5 px-3 text-center font-bold text-amber-400">#${idx + 1}</td>
-                <td class="py-2.5 px-3 font-bold text-white uppercase">${team.name}</td>
-                <td class="py-2.5 px-3 text-center text-slate-300">${team.played}</td>
-                <td class="py-2.5 px-3 text-center font-bold text-emerald-accent">${team.win}</td>
-                <td class="py-2.5 px-3 text-center font-bold text-sky-400">${team.draw}</td>
-                <td class="py-2.5 px-3 text-center font-bold text-crimson">${team.lose}</td>
-                <td class="py-2.5 px-3 text-center font-extrabold text-amber-400 text-sm">${team.points}</td>
-            </tr>
+        const winner = result && result.winner ? escapeBracketHtml(result.winner) : (result && result.isBye ? escapeBracketHtml(result.first || result.second || '-') : '-');
+        const scoreParts = String(matchInfo.score || '').match(/^\s*(\d+)\s*-\s*(\d+)\s*$/);
+        const firstScore = scoreParts ? scoreParts[1] : '-';
+        const secondScore = scoreParts ? scoreParts[2] : '-';
+        const cardClass = isFinal ? 'bracket-final-match' : match.id.charAt(0) === 'L' ? 'bracket-lower-match' : 'bracket-upper-match';
+        return `
+            <article class="bracket-match-card ${cardClass}">
+                <div class="bracket-match-heading">
+                    <span>${escapeBracketHtml(match.id === 'GF' ? 'GRAND FINAL' : match.id === 'GF2' ? 'FINAL RESET' : `MATCH ${match.id}`)}</span>
+                    <span class="px-2 py-0.5 ${statusClass} rounded font-bold text-[9px]">${escapeBracketHtml(status)}</span>
+                </div>
+                <div class="bracket-match-time"><i class="fa-regular fa-clock mr-1"></i>${escapeBracketHtml(matchInfo.datetime || 'Jadwal TBA')}</div>
+                <div class="bracket-competitors">
+                    <div class="bracket-team-row"><span>${slotValue(match, 'first')}</span><strong>${escapeBracketHtml(firstScore)}</strong></div>
+                    <div class="bracket-team-row"><span>${slotValue(match, 'second')}</span><strong>${escapeBracketHtml(secondScore)}</strong></div>
+                </div>
+                <div class="bracket-match-winner">
+                    <span>${result && result.isBye ? 'LOLOS:' : 'WINNER:'}</span>
+                    <strong>${winner}</strong>
+                </div>
+            </article>
         `;
-    });
-    tableBody.innerHTML = html;
+    };
+    const renderBracket = (containerId, rounds, bracketName) => {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        if (!rounds.length) {
+            container.innerHTML = '<p class="text-xs text-slate-500">Belum ada pertandingan di bracket ini.</p>';
+            return;
+        }
+
+        const roundStep = cardWidth + roundGap;
+        const positions = new Map();
+        rounds.forEach((round, roundIndex) => {
+            round.forEach((match, matchIndex) => {
+                const parents = [match.first, match.second]
+                    .filter(source => source.type === 'match')
+                    .map(source => positions.get(source.id))
+                    .filter(Boolean);
+                const center = roundIndex === 0 || !parents.length
+                    ? cardHeight / 2 + matchIndex * rowGap
+                    : parents.reduce((sum, parent) => sum + parent.center, 0) / parents.length;
+                positions.set(match.id, { roundIndex, center });
+            });
+        });
+
+        const boardWidth = rounds.length * roundStep - roundGap;
+        const lastCenter = Math.max(...Array.from(positions.values(), position => position.center));
+        const boardHeight = headerHeight + lastCenter + cardHeight / 2 + 12;
+        const paths = [];
+        rounds.forEach((round, roundIndex) => {
+            if (roundIndex === 0) return;
+            round.forEach(match => {
+                const target = positions.get(match.id);
+                [match.first, match.second].forEach(source => {
+                    const parent = source.type === 'match' ? positions.get(source.id) : null;
+                    if (!parent) return;
+                    const startX = parent.roundIndex * roundStep + cardWidth;
+                    const endX = roundIndex * roundStep;
+                    const middleX = startX + (endX - startX) / 2;
+                    const startY = headerHeight + parent.center;
+                    const endY = headerHeight + target.center;
+                    paths.push(`<path d="M ${startX} ${startY} H ${middleX} V ${endY} H ${endX}" />`);
+                });
+            });
+        });
+
+        const roundsHtml = rounds.map((round, roundIndex) => `
+            <section class="bracket-round" style="left:${roundIndex * roundStep}px">
+                <h3 class="bracket-round-heading">${escapeBracketHtml(bracketName)} | RONDE ${roundIndex + 1}</h3>
+                ${round.map(match => {
+                    const position = positions.get(match.id);
+                    return `<div class="bracket-positioned-match" style="top:${headerHeight + position.center - cardHeight / 2}px">${renderMatch(match)}</div>`;
+                }).join('')}
+            </section>
+        `).join('');
+        container.innerHTML = `
+            <div class="bracket-board" style="width:${boardWidth}px;height:${boardHeight}px">
+                <svg class="bracket-connectors" width="${boardWidth}" height="${boardHeight}" viewBox="0 0 ${boardWidth} ${boardHeight}" aria-hidden="true">${paths.join('')}</svg>
+                ${roundsHtml}
+            </div>
+        `;
+    };
+
+    renderBracket('webUpperBracketContainer', bracket.upperRounds, 'UPPER');
+    renderBracket('webLowerBracketContainer', bracket.lowerRounds, 'LOWER');
+    const finalContainer = document.getElementById('webGrandFinalContainer');
+    if (finalContainer) {
+        const resetFinalHtml = resolved.final.winnerSide === 'second' && matchData.GF && matchData.GF.status === 'SELESAI'
+            ? `<h3 class="text-xs font-bold uppercase text-red-400 mb-3">Grand Final Reset</h3>${renderMatch(bracket.finalReset)}`
+            : '';
+        finalContainer.innerHTML = `${renderMatch(bracket.final)}${resetFinalHtml}`;
+    }
 }
 
 let globalPublicApplicantsCache = [];
