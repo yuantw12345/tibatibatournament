@@ -78,3 +78,122 @@ footer { background: rgba(7,9,22,.9) !important; }
   z-index: 35;
   pointer-events: none;
 }
+
+.bracket-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+.bracket-board {
+  position: relative;
+  min-width: 100%;
+}
+.bracket-connectors {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.bracket-connectors path {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.6);
+  stroke-width: 1.5;
+}
+.bracket-round {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  width: 190px;
+}
+.bracket-round-heading {
+  height: 34px;
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bracket-positioned-match {
+  position: absolute;
+  left: 0;
+  width: 190px;
+  height: 108px;
+}
+.bracket-match-card {
+  width: 190px;
+  height: 108px;
+  box-sizing: border-box;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(20, 28, 52, 0.98), rgba(10, 14, 29, 0.98));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+.bracket-upper-match { border-color: rgba(56, 189, 248, 0.65); }
+.bracket-lower-match { border-color: rgba(255, 30, 86, 0.65); }
+.bracket-final-match {
+  position: relative;
+  flex: 0 0 190px;
+  border-color: rgba(251, 191, 36, 0.7);
+}
+.bracket-match-heading,
+.bracket-match-winner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 8px;
+  font-weight: 800;
+}
+.bracket-match-heading { color: #e2e8f0; }
+.bracket-match-time {
+  overflow: hidden;
+  color: #7dd3fc;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bracket-competitors {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.bracket-team-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: #f8fafc;
+  font-size: 9px;
+  font-weight: 700;
+}
+.bracket-team-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bracket-team-row strong {
+  min-width: 15px;
+  color: #fbbf24;
+  text-align: right;
+}
+.bracket-match-winner {
+  padding-top: 3px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+}
+.bracket-match-winner strong {
+  overflow: hidden;
+  color: #00e699;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
