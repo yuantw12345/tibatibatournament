@@ -15,6 +15,7 @@ const db = getFirestore(app);
 
 window.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => openModal('rulesModal'), 300);
+    initFallingSnow();
     checkAuthStatus();
     initRealtimeChats();
     initRealtimeLiveChats();
@@ -24,6 +25,113 @@ window.addEventListener('DOMContentLoaded', () => {
     startSessionWatcher();
     injectToastContainer();
 });
+
+// Efek salju halus untuk semua halaman yang memuat script.js
+function initFallingSnow() {
+    if (document.getElementById('fallingSnowCanvas') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'fallingSnowCanvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+
+    const context = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+
+    function createFlake(initial = false) {
+        const radius = Math.random() * 4.5 + 2.5;
+        return {
+            x: Math.random() * width,
+            y: initial ? Math.random() * height : -radius * 4,
+            radius,
+            speed: Math.random() * 0.9 + 0.35,
+            drift: Math.random() * 0.7 - 0.35,
+            phase: Math.random() * Math.PI * 2,
+            rotation: Math.random() * Math.PI,
+            rotationSpeed: (Math.random() - 0.5) * 0.015,
+            opacity: Math.random() * 0.45 + 0.45
+        };
+    }
+
+    function drawSnowflake(flake) {
+        flake.rotation += flake.rotationSpeed;
+
+        context.save();
+        context.translate(flake.x, flake.y);
+        context.rotate(flake.rotation);
+        context.beginPath();
+        context.strokeStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+        context.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+        context.lineWidth = Math.max(0.8, flake.radius * 0.18);
+        context.lineCap = 'round';
+
+        for (let arm = 0; arm < 6; arm++) {
+            context.save();
+            context.rotate((Math.PI * 2 * arm) / 6);
+            context.moveTo(0, 0);
+            context.lineTo(flake.radius, 0);
+
+            if (flake.radius > 4) {
+                context.moveTo(flake.radius * 0.58, 0);
+                context.lineTo(flake.radius * 0.38, -flake.radius * 0.28);
+                context.moveTo(flake.radius * 0.58, 0);
+                context.lineTo(flake.radius * 0.38, flake.radius * 0.28);
+            }
+            context.restore();
+        }
+
+        context.stroke();
+        context.beginPath();
+        context.arc(0, 0, Math.max(1, flake.radius * 0.12), 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+    }
+
+    function resizeSnow() {
+        const scale = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        context.setTransform(scale, 0, 0, scale, 0, 0);
+
+        const flakeCount = width < 768 ? 38 : 72;
+        flakes = Array.from({ length: flakeCount }, () => createFlake(true));
+    }
+
+    function drawSnow() {
+        context.clearRect(0, 0, width, height);
+
+        flakes.forEach((flake, index) => {
+            flake.y += flake.speed;
+            flake.x += flake.drift + Math.sin(flake.phase + flake.y * 0.012) * 0.25;
+
+            if (flake.y - flake.radius > height) {
+                flakes[index] = createFlake(false);
+            } else if (flake.x > width + flake.radius) {
+                flake.x = -flake.radius;
+            } else if (flake.x < -flake.radius) {
+                flake.x = width + flake.radius;
+            }
+
+            drawSnowflake(flake);
+        });
+
+        if (!document.hidden) requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', resizeSnow);
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) requestAnimationFrame(drawSnow);
+    });
+
+    resizeSnow();
+    requestAnimationFrame(drawSnow);
+}
 
 // Sistem Toast Notification Halus untuk Notifikasi
 function injectToastContainer() {

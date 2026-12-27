@@ -71,3 +71,10 @@ h1, h2, h3, h4 { text-wrap: balance; }
   box-shadow: 0 28px 90px rgba(0,0,0,0.7), 0 0 35px rgba(0, 230, 153, 0.15);
 }
 footer { background: rgba(7,9,22,.9) !important; }
+
+#fallingSnowCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
