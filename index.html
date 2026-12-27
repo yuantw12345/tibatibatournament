@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">  
     <title>TIBA TIBA TOURNAMENT - Situs Resmi Pendaftaran Turnamen Mobile Legends (MLBB) Neon Arena</title>  
     <meta name="title" content="TIBA TIBA TOURNAMENT - Situs Resmi Pendaftaran Turnamen Mobile Legends (MLBB) Neon Arena">  
-    <meta name="description" content="Situs resmi pendaftaran Tiba Tiba Tournament Mobile Legends (MLBB) berhadiah total Rp 7.000.000. Nonton live streaming, cek klasemen juara, jadwal pertandingan, dan daftar tim esport Anda sekarang!">  
+    <meta name="description" content="Situs resmi pendaftaran Tiba Tiba Tournament Mobile Legends (MLBB) berhadiah total Rp 7.000.000. Nonton live streaming, cek bagan pertandingan, jadwal, dan daftar tim esport Anda sekarang!">
     <meta name="keywords" content="tiba tiba tournament, tiba tiba turnamen, tibatibatournament, turnamen mobile legends, tournament mlbb, jadwal pertandingan mlbb, bagan turnamen mlbb">  
     <meta name="author" content="Tiba Tiba Tournament Official">  
     <meta name="robots" content="index, follow">  
@@ -82,7 +82,7 @@
                     Live & Chat  
                 </a>  
                 <a href="jadwal.html" class="text-slate-300 hover:text-sky-400 transition-colors flex items-center gap-1 px-1">  
-                    <i class="fa-solid fa-calendar-days text-sky-400 text-xs"></i> Jadwal & Klasemen  
+                    <i class="fa-solid fa-calendar-days text-sky-400 text-xs"></i> Jadwal & Bagan
                 </a>  
                 <button onclick="openChampionsModal()" class="text-slate-300 hover:text-emerald-accent transition-colors flex items-center gap-1 cursor-pointer px-1">  
                     <i class="fa-solid fa-trophy text-emerald-accent text-xs"></i> Juara  
@@ -116,7 +116,7 @@
             </button>  
             <a href="#live-stream" onclick="toggleMobileMenu()" class="block text-crimson py-1 font-bold">Live & Chat Arena</a>  
             <a href="jadwal.html" class="block text-sky-400 font-bold py-1 flex items-center gap-2">  
-                <i class="fa-solid fa-calendar-days"></i> Jadwal & Klasemen  
+                <i class="fa-solid fa-calendar-days"></i> Jadwal & Bagan
             </a>  
             <button onclick="openChampionsModal(); toggleMobileMenu()" class="w-full text-left text-emerald-accent flex items-center gap-2 py-1 font-bold">  
                 <i class="fa-solid fa-trophy"></i> Catatan Juara  
@@ -255,8 +255,8 @@
   
                 <a href="jadwal.html" class="group bg-obsidian-card border border-obsidian-border hover:border-sky-400 p-5 rounded-2xl cursor-pointer transition-all hover:-translate-y-1 block">  
                     <div class="w-11 h-11 rounded-xl bg-sky-400/10 text-sky-400 flex items-center justify-center text-lg mb-3 group-hover:bg-sky-400 group-hover:text-black transition-all"><i class="fa-solid fa-calendar-days"></i></div>  
-                    <h3 class="font-display font-bold text-sm text-white mb-1.5">4. JADWAL & KLASEMEN</h3>  
-                    <p class="text-slate-400 text-[11px] mb-3">Lihat klasemen sementara, jadwal & bagan turnamen.</p>  
+                    <h3 class="font-display font-bold text-sm text-white mb-1.5">4. JADWAL & BAGAN</h3>
+                    <p class="text-slate-400 text-[11px] mb-3">Lihat jadwal dan bagan double elimination turnamen.</p>
                 </a>  
   
                 <div onclick="openChampionsModal()" class="group bg-obsidian-card border border-obsidian-border hover:border-emerald-accent p-5 rounded-2xl cursor-pointer transition-all hover:-translate-y-1">  
@@ -429,9 +429,8 @@
                 <div><h3 class="font-display font-bold text-base sm:text-lg text-white leading-tight">RULES TOURNAMENT MOBILE LEGENDS</h3><p class="text-[10px] sm:text-xs text-slate-400 font-tech">Peraturan Resmi & Format Pertandingan</p></div>  
             </div>  
             <div class="flex-grow overflow-y-auto space-y-4 pr-2 mb-4 text-xs sm:text-sm font-tech text-slate-300 min-h-0 leading-relaxed">  
-                <div><p class="font-bold text-emerald-accent mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-users"></i> GROUP STAGE</p><ul class="list-disc list-inside space-y-1 text-slate-300 pl-1"><li>Sistem pertandingan BO 2.</li><li>Setiap tim bertemu seluruh tim.</li></ul></div>  
-                <div><p class="font-bold text-emerald-accent mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-star"></i> SISTEM POIN</p><ul class="list-disc list-inside space-y-1 text-slate-300 pl-1"><li>Menang (2-0) = 3 Poin</li><li>Seri (1-1) = 1 Poin</li><li>Kalah (0-2) = 0 Poin</li></ul></div>  
-                <div><p class="font-bold text-emerald-accent mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-sitemap"></i> SEMIFINAL & GRAND FINAL</p><ul class="list-disc list-inside space-y-1 text-slate-300 pl-1"><li>Semifinal format BO 3.</li><li>Grand Final format BO 5.</li></ul></div>  
+                <div><p class="font-bold text-emerald-accent mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-sitemap"></i> DOUBLE ELIMINATION</p><ul class="list-disc list-inside space-y-1 text-slate-300 pl-1"><li>Pemenang lanjut di upper bracket.</li><li>Tim yang kalah turun ke lower bracket; kalah dua kali berarti gugur.</li><li>Jika jumlah tim bukan pangkat dua, beberapa tim mendapat BYE otomatis.</li></ul></div>
+                <div><p class="font-bold text-emerald-accent mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-trophy"></i> FORMAT PERTANDINGAN</p><ul class="list-disc list-inside space-y-1 text-slate-300 pl-1"><li>Babak bracket BO 3.</li><li>Grand Final BO 5; jika juara lower menang, dimainkan reset BO 5.</li></ul></div>
                 <div class="pt-3 border-t border-obsidian-border"><p class="font-bold text-crimson mb-2 flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation"></i> KETENTUAN</p><ul class="space-y-2 text-slate-300 pl-1"><li class="flex items-start gap-2"><i class="fa-solid fa-ban text-crimson mt-0.5 shrink-0"></i> <span>NO PAUSE selama pertandingan.</span></li><li class="flex items-start gap-2"><i class="fa-solid fa-signal text-amber-400 mt-0.5 shrink-0"></i> <span>Kendala sinyal, koneksi, atau perangkat menjadi tanggung jawab masing-masing player/tim.</span></li><li class="flex items-start gap-2"><i class="fa-solid fa-shield-halved text-sky-400 mt-0.5 shrink-0"></i> <span>Keputusan panitia mutlak dan final.</span></li></ul></div>  
             </div>  
             <div class="pt-2 border-t border-obsidian-border text-right"><button onclick="closeRulesInfoModal()" class="w-full py-3 bg-sky-500 hover:bg-sky-400 text-black font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer transition-all">MENGERTI / TUTUP</button></div>  
@@ -599,7 +598,7 @@
                     <ul class="space-y-2 text-xs">  
                         <li><a href="#hero-banner" class="hover:text-white transition-colors">Beranda</a></li>  
                         <li><button onclick="openPendaftarModal()" class="hover:text-amber-400 transition-colors text-left cursor-pointer">Pendaftar Musim Ini</button></li>  
-                        <li><a href="jadwal.html" class="hover:text-sky-400 transition-colors">Jadwal & Klasemen</a></li>  
+                        <li><a href="jadwal.html" class="hover:text-sky-400 transition-colors">Jadwal & Bagan</a></li>
                         <li><button onclick="openChampionsModal()" class="hover:text-emerald-accent transition-colors text-left cursor-pointer">Catatan Juara</button></li>  
                     </ul>  
                 </div>  
